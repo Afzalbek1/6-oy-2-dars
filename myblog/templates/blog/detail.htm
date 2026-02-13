@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if post %}{{ post.title }}{% else %}Post topilmadi{% endif %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .post-detail { border: 1px solid #ddd; padding: 30px; border-radius: 5px; }
+        h1 { color: #333; }
+        a { color: #007bff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <a href="/posts/">← Barcha postlarga qaytish</a>
+    
+    {% if post %}
+    <div class="post-detail" style="margin-top: 20px;">
+        <h1>{{ post.title }}</h1>
+        <p>{{ post.text }}</p>
+        <p><strong>Post ID:</strong> {{ post.id }}</p>
+    </div>
+    {% else %}
+    <div style="margin-top: 20px;">
+        <h1>Post topilmadi</h1>
+        <p>Kechirasiz, siz qidirayotgan post mavjud emas.</p>
+    </div>
+    {% endif %}
+</body>
+</html>
